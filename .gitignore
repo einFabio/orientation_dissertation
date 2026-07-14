@@ -1,0 +1,16 @@
+/.quarto/
+**/*.quarto_ipynb
+_book/
+
+# Figures are copied from sibling repos; keep repo lean.
+figures/**/*.png
+figures/**/*.pdf
+figures/**/*.svg
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/

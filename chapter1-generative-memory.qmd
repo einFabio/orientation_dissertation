@@ -1,0 +1,33 @@
+# Generative Working-Memory Models {#ch-generative}
+
+```{python}
+#| output: false
+import sys
+sys.path.insert(0, ".")
+from _load_stats import *
+```
+
+*Source repository:* `vwm_vae` (`{python} PATH_CH1_PHASE2_RSA`).
+
+## Overview
+
+Chapter 1 adapts Hedayati et al.'s visual-working-memory architecture — separate shape and orientation autoencoders plus a linear binding-pool scratchpad — to rotated FashionMNIST. Orientation is measured from each image's PCA principal axis (defined mod 180°). The chapter tests whether generative reconstruction induces a clean 360° circular code, and whether superposition storage in the scratchpad transforms a 180° latent toward abstraction.
+
+## Encoded orientation geometry (Phase 2)
+
+Within-object RSA on the orientation bottleneck aligns strongly with the 180° theoretical RDM (Spearman ρ = `{python} ch1_orient_within_180_r_fmt`, p_FWER `{python} ch1_orient_within_180_pfwer_fmt`). The 360° model is not supported (ρ = `{python} ch1_orient_within_360_r_fmt`, p_FWER `{python} ch1_orient_within_360_pfwer_fmt`). Between-object structure mirrors within-object (180°: ρ = `{python} ch1_orient_between_180_r_fmt`, p_FWER `{python} ch1_orient_between_180_pfwer_fmt`). The shape bottleneck control shows weaker 180° structure (within ρ = `{python} ch1_shape_within_180_r_fmt`, p_FWER `{python} ch1_shape_within_180_pfwer_fmt`).
+
+**Interpretation:** generative reconstruction lands on the same 180° perceptual default documented in Chapters 2 and 3 — corroborating evidence, not failure.
+
+## Scratchpad retrieval (Phase 3)
+
+At operating point `bpPortion` = `{python} ch1_bp_portion`, `K` = `{python} ch1_bp_k`, retrieved orientation codes remain 180°-locked (retrieved within-object ρ = `{python} ch1_retrieved_within_180_r_fmt`, p_FWER = `{python} ch1_retrieved_within_180_pfwer_fmt`; encoded baseline ρ = `{python} ch1_encoded_within_180_r_fmt`). Memory degrades fidelity but does not transform the representational geometry toward 360° or cardinal bias.
+
+## Figures
+
+Figures are exported from `vwm_vae` analysis code into `figures/ch1/` (regenerate via `python -m vwm_rsa.make_rsa_figure` and `python -m vwm_bp.make_phase3_figures`).
+
+<!-- Add figure includes once PNGs are copied:
+![Phase 2 RSA](figures/ch1/phase2-rsa.png)
+![Phase 3 retrieved RSA](figures/ch1/phase3-rsa.png)
+-->

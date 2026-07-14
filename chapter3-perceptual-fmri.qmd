@@ -1,0 +1,30 @@
+# Perceptual fMRI {#ch-fmri}
+
+```{python}
+#| output: false
+import sys
+sys.path.insert(0, ".")
+from _load_stats import *
+```
+
+*Source repository:* `cueless_mri` (`{python} PATH_CH3_PROJECT`).
+
+## Overview
+
+Chapter 3 tests orientation representational geometry in human ventral cortex during **cueless perception** — no retro-cue, no maintenance interval. Using the same 16-orientation stimulus grid and theoretical RDM set as Chapters 1 and 2, RSA asks whether perception shows the 180° concrete default, any 360° abstract structure, or cardinal repulsion.
+
+## Status
+
+Analysis pipeline: `{python} ch3_status`.
+
+**Pre-registered predictions** (from the three-chapter arc):
+
+- Dominant code: `{python} ch3_predicted_dominant_code`
+- 360° abstract code: `{python} ch3_predicted_360_code`
+- Cardinal bias: `{python} ch3_predicted_cardinal_bias`
+
+## Next steps
+
+1. Wire `loaders/chapter3.py` to cueless_mri RSA JSON exports (mirror the Project 2 `extract_figure_results.py` pattern).
+2. Add `{python}` inline tokens here as results stabilize.
+3. Export figures to `figures/ch3/` per `visualization_guardrails` house style.

@@ -1,0 +1,38 @@
+# Preface {.unnumbered}
+
+Working dissertation draft. Statistics are pulled live from three sibling repositories via `loaders/` and `_load_stats.py`; figures are static PNGs under `figures/ch*/`.
+
+---
+
+# Abstract {.unnumbered}
+
+Over what angular range, and under what conditions, is object orientation represented as a **180° axis-like (concrete)** code versus a **360° direction-aware (abstract)** code? Three empirical legs address this question in complementary systems: a generative working-memory model (`vwm_vae`), thirteen feedforward vision models (`abstraction_ventral_models`), and cueless perceptual fMRI (`cueless_mri`). Together they test whether the abstract 360° code is a property of seeing or of generative reconstruction, or instead emerges from working-memory and task demands.
+
+---
+
+# Introduction {.unnumbered}
+
+```{python}
+#| output: false
+import sys
+sys.path.insert(0, ".")
+from _load_stats import *
+```
+
+The human brain represents object orientation in multiple coexisting formats. During working memory, ventral and parietal areas recode remembered orientation into low-dimensional, line-like codes [@kwak2022unveiling; @duan2024visual]. A companion fMRI study resolves two orthogonal codes multiplexed from V1 through LOC: an **abstract**, object-independent 360° code and a **concrete**, object-specific 180° code aligned to each object's principal visual axis [@yizhar2026]. Cardinal repulsion bias extends across real-world objects [@lindedomingo2024geometry] but dissociates from the abstract code spatially [@yizhar2026].
+
+This dissertation asks which of these signatures arise in feedforward perception and generative reconstruction, and which require the working-memory transformation. **Chapter 1** (generative VWM-VAE) tests whether reconstruction alone produces a 360° code or collapses to the perceptual 180° default, and whether a binding-pool scratchpad transforms stored orientation. **Chapter 2** (feedforward DNNs) characterises orientation geometry across thirteen CNN and ViT models viewing the same 16-angle stimulus grid. **Chapter 3** (perceptual fMRI) tests whether the 180° default holds in human ventral cortex during cueless viewing, without maintenance demands.
+
+Shared machinery across chapters: identical 16-orientation grids (22.5° step, 11.25° offset), PCA visual-axis alignment, and the same theoretical RDM set (`model_180`, `model_360`, attraction, repulsion) with label-permutation RSA and max-stat FWER correction.
+
+---
+
+# Thesis arc {.unnumbered}
+
+| Leg | Repository | System | Regime | Role |
+|-----|------------|--------|--------|------|
+| 1 | `vwm_vae` | Generative VAE + scratchpad | Working memory | 180° default under reconstruction; memory degrades but does not transform |
+| 2 | `abstraction_ventral_models` | 13 CNN/ViT models | Feedforward perception | Architecture-general 180°; visual-axis alignment unlocks CNN between-object code |
+| 3 | `cueless_mri` | Human ventral fMRI | Perception (no maintenance) | Predicted 180° dominance; weak/absent 360° and cardinal bias |
+
+The central claim: **the abstract 360° code is constructed by working-memory and task demand, not by seeing or generative reconstruction alone.**

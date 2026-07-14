@@ -1,0 +1,26 @@
+# General Discussion {#ch-discussion}
+
+```{python}
+#| output: false
+import sys
+sys.path.insert(0, ".")
+from _load_stats import *
+```
+
+## Synthesis
+
+Three systems — generative memory (Chapter 1), feedforward vision models (Chapter 2), and perceptual fMRI (Chapter 3) — converge on a shared vocabulary of **concrete 180°** versus **abstract 360°** orientation codes. The generative model independently reproduces the perceptual 180° default (encoded ρ = `{python} ch1_orient_within_180_r_fmt`; CNN within-object ρ = `{python} ch2_cnn_180w_rho_range`). Neither generative reconstruction nor feedforward vision models nor (predicted) cueless perception supplies the full abstract code and cardinal repulsion documented in working-memory behavior.
+
+The scratchpad experiment localizes the dissociation: superposition storage **degrades** but does **not** **transform** orientation geometry (retrieved 180° ρ = `{python} ch1_retrieved_within_180_r_fmt` vs encoded `{python} ch1_encoded_within_180_r_fmt`). Abstraction is an encoding and task phenomenon, not a property of passive storage.
+
+## Open mechanistic questions
+
+- What architectural or objective ingredients are required to construct 360° codes (Phase 5 mechanistic probes in `vwm_vae`)?
+- How does CORnet-S — shared across all three legs — bridge model and neural geometry?
+- Can behavioral RDMs (Yizhar n=40) be exported to JSON for inline dissertation stats (currently hardcoded in Project 2)?
+
+## Limitations
+
+- Chapter 1 uses PCA-axis orientation (mod 180°) — structural constraint on emergent geometry.
+- Chapter 2 between-object 360° is ill-defined under visual-axis alignment.
+- Chapter 3 analysis is in progress; predictions must be updated once empirical RSA is available.
