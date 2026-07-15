@@ -7,11 +7,11 @@ sys.path.insert(0, ".")
 from _load_stats import *
 ```
 
-*Source repository:* `cueless_mri` (`{python} PATH_CH3_PROJECT`).
+*Source repository:* `{python} ch3_repo_name`.
 
 ## Overview
 
-Chapter 3 tests orientation representational geometry in human ventral cortex during **cueless perception** — no retro-cue, no maintenance interval. Using the same 16-orientation stimulus grid and theoretical RDM set as Chapters 1 and 2, RSA asks whether perception shows the 180° concrete default, any 360° abstract structure, or cardinal repulsion.
+Chapter 3 tests orientation representational geometry in human ventral cortex during **cueless perception** — no retro-cue, no maintenance interval [@yizhar2026]. Using the same 16-orientation stimulus grid and theoretical RDM set as Chapters 1 and 2, RSA asks whether perception shows the 180° concrete default, any 360° abstract structure, or cardinal repulsion [@lindedomingo2024geometry].
 
 ## Status
 

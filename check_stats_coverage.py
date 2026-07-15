@@ -11,15 +11,12 @@ sys.path.insert(0, str(ROOT))
 
 import _load_stats  # noqa: E402
 
-TOKEN_RE = re.compile(r"`\{python\}\s+(\w+)`|\{python\}\s+(\w+)")
+TOKEN_RE = re.compile(r"`\{python\}\s+(\w+)`")
 
 
 def tokens_in_qmd(path: Path) -> set[str]:
     text = path.read_text(encoding="utf-8")
-    found: set[str] = set()
-    for m in TOKEN_RE.finditer(text):
-        found.add(m.group(1) or m.group(2))
-    return found
+    return set(TOKEN_RE.findall(text))
 
 
 def main() -> int:
@@ -28,8 +25,8 @@ def main() -> int:
     for qmd in qmd_files:
         all_tokens |= tokens_in_qmd(qmd)
 
-    defined = set(dir(_load_stats))
-    missing = {t for t in all_tokens if t not in defined and not t.startswith("_")}
+    defined = set(_load_stats.__all__)
+    missing = all_tokens - defined
 
     if missing:
         print("MISSING variables in _load_stats.py:")

@@ -13,8 +13,9 @@ from loaders.paths import PROJECT1
 PHASE2_RSA = PROJECT1 / "outputs" / "phase2" / "rsa_results.json"
 PHASE3_RSA = PROJECT1 / "outputs" / "phase3" / "rsa_retrieved.json"
 
-PATH_CH1_PHASE2_RSA = str(PHASE2_RSA)
-PATH_CH1_PHASE3_RSA = str(PHASE3_RSA)
+ch1_repo_name = "vwm_vae"
+ch1_phase2_rsa_relpath = "outputs/phase2/rsa_results.json"
+ch1_phase3_rsa_relpath = "outputs/phase3/rsa_retrieved.json"
 
 N_ORIENTATIONS = 16
 ANGULAR_STEP = 22.5
@@ -60,3 +61,38 @@ ch1_encoded_within_180_r_fmt = fmt_rho(ch1_encoded_within_180_r)
 
 ch1_bp_portion = int(_phase3["operating_point"]["bpPortion"])
 ch1_bp_k = int(_phase3["operating_point"]["K"])
+
+__all__ = [
+    "ch1_repo_name",
+    "ch1_phase2_rsa_relpath",
+    "ch1_phase3_rsa_relpath",
+    "N_ORIENTATIONS",
+    "ANGULAR_STEP",
+    "ANGULAR_OFFSET",
+    "N_PERMUTATIONS",
+    "SEED",
+    "ch1_orient_within_180_r",
+    "ch1_orient_within_180_r_fmt",
+    "ch1_orient_within_180_pfwer",
+    "ch1_orient_within_180_pfwer_fmt",
+    "ch1_orient_within_360_r",
+    "ch1_orient_within_360_r_fmt",
+    "ch1_orient_within_360_pfwer",
+    "ch1_orient_within_360_pfwer_fmt",
+    "ch1_orient_between_180_r",
+    "ch1_orient_between_180_r_fmt",
+    "ch1_orient_between_180_pfwer",
+    "ch1_orient_between_180_pfwer_fmt",
+    "ch1_shape_within_180_r",
+    "ch1_shape_within_180_r_fmt",
+    "ch1_shape_within_180_pfwer",
+    "ch1_shape_within_180_pfwer_fmt",
+    "ch1_retrieved_within_180_r",
+    "ch1_retrieved_within_180_r_fmt",
+    "ch1_retrieved_within_180_pfwer",
+    "ch1_retrieved_within_180_pfwer_fmt",
+    "ch1_encoded_within_180_r",
+    "ch1_encoded_within_180_r_fmt",
+    "ch1_bp_portion",
+    "ch1_bp_k",
+]

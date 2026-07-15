@@ -29,25 +29,28 @@ Pattern adapted from `abstraction_ventral_models/manuscript/`:
 1. **Analysis code** runs in each sibling repo and writes JSON summaries under `output/`.
 2. **`loaders/chapterN.py`** reads JSON summaries from each sibling repo (Chapter 2 reads `output/results_summaries/figure_*_results.json` directly).
 3. **`_load_stats.py`** aggregates all chapter variables for Quarto inline `` `{python} var` `` tokens.
-4. **Figures** are static PNGs under `figures/ch*/` (copied or regenerated from sibling repos).
+4. **Figures** are committed under `figures/ch*/` (sync from siblings via `./scripts/copy_figures.sh`).
 5. **`quarto render`** produces `_book/` PDF via LaTeX `report` class.
 
 ## Prerequisites
 
 - [Quarto](https://quarto.org/) CLI (tested with 1.9.x)
 - LaTeX distribution (for PDF)
-- Python 3.11+ with packages from the sibling repos (pandas, etc. for Chapter 2)
+- Python 3.11+ (stdlib-only loaders; no conda env required for stat import)
+- Jupyter kernel named `python3` registered for Quarto execution:
+  `python3 -m ipykernel install --user --name python3`
 - Sibling repos cloned with analysis outputs present:
   - `vwm_vae/outputs/phase2/rsa_results.json`
   - `vwm_vae/outputs/phase3/rsa_retrieved.json`
-  - `abstraction_ventral_models/output/results_summaries/figure_*_results.json` (via Project 2 manuscript loader)
+  - `abstraction_ventral_models/output/results_summaries/figure_*_results.json`
 
 ## Render
 
 ```bash
 cd orientation_dissertation
-python check_stats_coverage.py   # gate: all {python} tokens resolve
-./scripts/render.sh              # check + quarto render
+./scripts/copy_figures.sh           # sync PNGs from sibling repos
+python3 check_stats_coverage.py     # gate: all {python} tokens resolve
+./scripts/render.sh                 # copy + check + quarto render
 # or: quarto render
 ```
 
@@ -66,8 +69,10 @@ Output: `_book/` (gitignored).
 | `loaders/` | Per-chapter stat loaders + sibling path resolution |
 | `_load_stats.py` | Aggregator imported by every `.qmd` |
 | `check_stats_coverage.py` | Pre-render variable coverage gate |
+| `scripts/copy_figures.sh` | Sync publication PNGs from sibling repos |
+| `scripts/render.sh` | Copy figures + check + render |
 | `references.bib` | Shared bibliography (merge from chapters as needed) |
-| `figures/ch{1,2,3}/` | Static figure exports (gitignored PNGs) |
+| `figures/ch{1,2,3}/` | Committed publication figure exports |
 
 ## Migrating chapter prose
 

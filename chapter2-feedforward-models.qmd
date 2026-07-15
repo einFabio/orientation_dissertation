@@ -7,22 +7,26 @@ sys.path.insert(0, ".")
 from _load_stats import *
 ```
 
-*Source repository:* `abstraction_ventral_models` (`{python} ch2_project_root`).
+*Source repository:* `{python} ch2_repo_name` (stats: `{python} ch2_fig2_json_relpath`).
 
 ## Overview
 
-Chapter 2 characterises orientation representations in `{python} ch2_N_MODELS` vision models (`{python} ch2_N_CNNS` CNNs, `{python} ch2_N_VITS` ViTs) viewing `{python} ch2_N_OBJECTS` objects at `{python} ch2_N_ORIENTATIONS` in-plane orientations. Layer-wise RSA compares empirical RDMs to theoretical 180° and 360° geometries, with visual-axis alignment as the key between-object manipulation.
+Chapter 2 characterises orientation representations in `{python} ch2_N_MODELS` vision models (`{python} ch2_N_CNNS` CNNs, `{python} ch2_N_VITS` ViTs) viewing `{python} ch2_N_OBJECTS` objects at `{python} ch2_N_ORIENTATIONS` in-plane orientations [@lecun1998gradient; @krizhevsky2012imagenet; @raghu2021vision]. Layer-wise RSA compares empirical RDMs to theoretical 180° and 360° geometries [@diedrichsen2017], with visual-axis alignment as the key between-object manipulation.
 
 Full chapter prose lives in `abstraction_ventral_models/manuscript/`. This dissertation chapter pulls headline statistics from Project 2 JSON exports via `loaders/chapter2.py` (same source files as the sibling manuscript).
 
 ## Headline results (synchronized from Project 2)
 
-- **Within-object 180°** dominates in CNNs (ρ = `{python} ch2_cnn_180w_rho_range` across depth bins; all p_FWER < .001) and is weaker in ViTs.
+- **Within-object 180°** dominates in CNNs (ρ = `{python} ch2_cnn_180w_rho_range` across depth bins; `{python} "all p_FWER < .001" if ch2_cnn_180w_all_p001 else f"max p_FWER = {ch2_cnn_180w_pfwer_max_fmt}"`) and is weaker in ViTs.
 - **Between-object 180°** emerges in CNNs only after visual-axis alignment (ρ = `{python} ch2_cnn_180b_aligned_rho_range`); ViTs remain flat (ρ = `{python} ch2_vit_180b_aligned_rho_range`).
-- **360° and cardinal bias** are not reproduced feedforward (360° within-object terminal: CNN ρ = `{python} ch2_cnn_360w_rho_bin3`; bias contextual tests all p_FWER > `{python} ch2_bias_contextual_pfwer_min_fmt`).
+- **360° and cardinal bias** are not reproduced feedforward (360° within-object terminal: CNN ρ = `{python} ch2_cnn_360w_rho_bin3`; contextual bias tests n.s., min p_FWER = `{python} ch2_bias_contextual_pfwer_min_fmt`).
 
 ## Figures
 
-Copy publication figures from `abstraction_ventral_models/manuscript/figures/` into `figures/ch2/`, or regenerate from `output/plots/` via the Project 2 visualization runners.
+![Figure 2 — within- and between-object RSA depth profiles.](figures/ch2/fig2.png){#fig-ch2-rsa}
+
+![Figure 3 — visual-axis alignment unlocks CNN between-object code.](figures/ch2/fig3.png){#fig-ch2-alignment}
+
+Regenerate via `./scripts/copy_figures.sh` or the Project 2 visualization runners.
 
 <!-- Full chapter prose lives in abstraction_ventral_models/manuscript/results.qmd until migrated here. -->

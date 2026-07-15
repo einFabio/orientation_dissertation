@@ -7,11 +7,11 @@ sys.path.insert(0, ".")
 from _load_stats import *
 ```
 
-*Source repository:* `vwm_vae` (`{python} PATH_CH1_PHASE2_RSA`).
+*Source repository:* `{python} ch1_repo_name` (stats: `{python} ch1_phase2_rsa_relpath`).
 
 ## Overview
 
-Chapter 1 adapts Hedayati et al.'s visual-working-memory architecture — separate shape and orientation autoencoders plus a linear binding-pool scratchpad — to rotated FashionMNIST. Orientation is measured from each image's PCA principal axis (defined mod 180°). The chapter tests whether generative reconstruction induces a clean 360° circular code, and whether superposition storage in the scratchpad transforms a 180° latent toward abstraction.
+Chapter 1 adapts the Memory for Latent Representations (MLR) architecture of @hedayati2022 — separate shape and orientation autoencoders plus a linear binding-pool scratchpad — to rotated FashionMNIST [@xiao2017]. Orientation is measured from each image's PCA principal axis (defined mod 180°; cf. @hubel1968). The chapter tests whether generative reconstruction induces a clean 360° circular code, and whether superposition storage in the scratchpad transforms a 180° latent toward abstraction.
 
 ## Encoded orientation geometry (Phase 2)
 
@@ -25,9 +25,8 @@ At operating point `bpPortion` = `{python} ch1_bp_portion`, `K` = `{python} ch1_
 
 ## Figures
 
-Figures are exported from `vwm_vae` analysis code into `figures/ch1/` (regenerate via `python -m vwm_rsa.make_rsa_figure` and `python -m vwm_bp.make_phase3_figures`).
+![Phase 2 encoded RSA.](figures/ch1/phase2-rsa.png){#fig-ch1-phase2}
 
-<!-- Add figure includes once PNGs are copied:
-![Phase 2 RSA](figures/ch1/phase2-rsa.png)
-![Phase 3 retrieved RSA](figures/ch1/phase3-rsa.png)
--->
+![Phase 3 retrieved vs encoded RSA.](figures/ch1/phase3-rsa.png){#fig-ch1-phase3}
+
+Regenerate via `./scripts/copy_figures.sh` or `python -m vwm_rsa.make_rsa_figure` and `python -m vwm_bp.make_phase3_figures` in `vwm_vae`.

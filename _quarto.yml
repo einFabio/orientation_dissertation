@@ -25,7 +25,6 @@ jupyter: python3
 execute:
   echo: false
   warning: false
-  output: false
 
 format:
   pdf:
@@ -36,3 +35,4 @@ format:
     toc: true
     number-sections: true
     keep-tex: false
+    link-citations: true
